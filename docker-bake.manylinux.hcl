@@ -21,7 +21,8 @@ function "cuda-gcc-toolset" {
   params = [cuda]
   result = lookup({
     "11.3" = "9",
-    "12.9" = "13"
+    "12.9" = "13",
+    "13.5" = "13"
   }, cuda, "")
 }
 
@@ -62,7 +63,7 @@ target "cuda" {
   context    = "."
 
   matrix     = {
-    cuda = ["11.3", "12.9"]
+    cuda = ["11.3", "12.9", "13.5"]
   }
 
   name       = "cuda${major(cuda)}-amd64"

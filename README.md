@@ -22,12 +22,12 @@ pushing a git tag publishes tags with that version instead of `latest`.
 | --- | --- |
 | `ubuntu-24.04` | `latest`, `latest-plugins` |
 | `ubuntu-20.04` | `latest`, `latest-arm`, `latest-plugins`, `latest-cuda11`, `latest-cuda12` |
-| `manylinux_2_28` | `latest`, `latest-arm`, `latest-plugins`, `latest-plugins-arm`, `latest-cuda11`, `latest-cuda12` |
+| `manylinux_2_28` | `latest`, `latest-arm`, `latest-plugins`, `latest-plugins-arm`, `latest-cuda11`, `latest-cuda12`, `latest-cuda13` |
 | `alpine-3.23` | `latest`, `latest-arm` |
 
 Tags follow `<version>[-<variant>][-arm]`. Each tag is a single-architecture
 image; tags without `-arm` are x86_64. `plugins` images add plugin build
-dependencies, and `cuda11`/`cuda12` images add the CUDA compiler.
+dependencies, and `cuda11`/`cuda12`/`cuda13` images add the CUDA compiler.
 
 Ubuntu images install both GCC and Clang and default to Clang. To build with
 GCC, set `CC=gcc` and `CXX=g++`. CUDA images default to GCC.
@@ -56,6 +56,7 @@ workflow on `main` mirrors the images currently on GHCR.
 | `manylinux_2_28-plugins` | `manylinux_2_28`: `latest-plugins`, `latest-plugins-arm` | x86_64, arm64 |
 | `manylinux_2_28-cuda11` | `manylinux_2_28`: `latest-cuda11` | x86_64 |
 | `manylinux_2_28-cuda12` | `manylinux_2_28`: `latest-cuda12` | x86_64 |
+| `manylinux_2_28-cuda13` | `manylinux_2_28`: `latest-cuda13` | x86_64 |
 | `alpine-3.23` | `alpine-3.23`: `latest`, `latest-arm` | x86_64, arm64 |
 
 Compatibility aliases keep older names updated: `latest` (same image as
